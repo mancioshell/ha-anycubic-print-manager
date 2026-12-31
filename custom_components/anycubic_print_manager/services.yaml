@@ -1,13 +1,9 @@
 status:
-  response:
-    optional: true
   fields:
     printer:
       required: true
       selector: {"entity":{"filter":{"domain":"sensor","integration":"anycubic_print_manager"}}}
 archive:
-  response:
-    optional: true
   fields:
     printer:
       required: true
@@ -16,8 +12,6 @@ archive:
       required: true
       selector: {"text":{}}
 remove:
-  response:
-    optional: true
   fields:
     printer:
       required: true
@@ -26,8 +20,6 @@ remove:
       required: true
       selector: {"text":{}}
 schedule:
-  response:
-    optional: true
   fields:
     printer:
       required: true
@@ -67,8 +59,6 @@ schedule:
       default: true
       selector: {"boolean":{}}
 cancel:
-  response:
-    optional: true
   fields:
     printer:
       required: true

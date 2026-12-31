@@ -34,29 +34,29 @@
   "options": {
     "step": {
       "init": {
-        "description": "Requires a Kobra S1 from Anycubic Cloud. Select only a dedicated power switch. Set verified temperatures with matching ACE presets (35–65 °C). Use 0 to disable drying.",
+        "description": "[%key:component::anycubic_print_manager::config::step::user::description%]",
         "data": {
-          "feed": "Filament source",
-          "nozzle": "Installed nozzle (mm)",
-          "power": "Dedicated power switch",
-          "meter": "Power sensor (W)",
-          "overload": "Overload alarm (on = block)",
-          "auto_off": "Plug auto-off (on = block)",
-          "camera": "Printer camera",
-          "notify": "Notification entity",
-          "pla_temp": "PLA drying temperature",
-          "petg_temp": "PETG drying temperature",
-          "abs_temp": "ABS drying temperature",
-          "asa_temp": "ASA drying temperature"
+          "feed": "[%key:component::anycubic_print_manager::config::step::user::data::feed%]",
+          "nozzle": "[%key:component::anycubic_print_manager::config::step::user::data::nozzle%]",
+          "power": "[%key:component::anycubic_print_manager::config::step::user::data::power%]",
+          "meter": "[%key:component::anycubic_print_manager::config::step::user::data::meter%]",
+          "overload": "[%key:component::anycubic_print_manager::config::step::user::data::overload%]",
+          "auto_off": "[%key:component::anycubic_print_manager::config::step::user::data::auto_off%]",
+          "camera": "[%key:component::anycubic_print_manager::config::step::user::data::camera%]",
+          "notify": "[%key:component::anycubic_print_manager::config::step::user::data::notify%]",
+          "pla_temp": "[%key:component::anycubic_print_manager::config::step::user::data::pla_temp%]",
+          "petg_temp": "[%key:component::anycubic_print_manager::config::step::user::data::petg_temp%]",
+          "abs_temp": "[%key:component::anycubic_print_manager::config::step::user::data::abs_temp%]",
+          "asa_temp": "[%key:component::anycubic_print_manager::config::step::user::data::asa_temp%]"
         }
       }
     },
     "error": {
-      "not_ready": "Configure Anycubic Cloud first.",
-      "unsupported": "Select an enabled Kobra S1.",
-      "invalid_control": "Choose distinct registered entities.",
-      "shared_power": "Another printer uses this power switch.",
-      "invalid_temperature": "Use 0 or a whole number from 35 to 65."
+      "not_ready": "[%key:component::anycubic_print_manager::config::error::not_ready%]",
+      "unsupported": "[%key:component::anycubic_print_manager::config::error::unsupported%]",
+      "invalid_control": "[%key:component::anycubic_print_manager::config::error::invalid_control%]",
+      "shared_power": "[%key:component::anycubic_print_manager::config::error::shared_power%]",
+      "invalid_temperature": "[%key:component::anycubic_print_manager::config::error::invalid_temperature%]"
     },
     "abort": {
       "in_use": "Wait for the manager to be loaded and idle."

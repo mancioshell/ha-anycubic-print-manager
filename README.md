@@ -12,6 +12,12 @@ This independent community beta has been tested offline. A supervised hardware t
 - Use a single-material plain-text Anycubic Slicer Next `.gcode` up to 100 MiB, with `printer_model`, `nozzle_diameter`, `paint_info` and extrusion moves. Supported profiles are PLA, PLA+, PETG, ABS and ASA. Verify the nozzle and feed path physically. Multiple ACE units and multicolor jobs are outside the scope of this beta.
 - An active Home Assistant administrator is required for all actions. The optional card uses this same user session. Background calls without a user are rejected.
 
+## Install through Marketplace (HACS)
+
+In **Settings → Marketplace**, connect GitHub and add `mancioshell/ha-anycubic-print-manager` as a custom integration repository. Open **Anycubic Print Manager**, enable beta versions if needed, select the tagged beta and download it. Restart Home Assistant if prompted. Add the integration under **Settings → Devices & services** and choose your existing Cloud device.
+
+Use only one installation method. This repository is available as a custom source. An automatic catalog listing is separate.
+
 ## Install from source
 
 1. Copy [custom_components/anycubic_print_manager](custom_components/anycubic_print_manager) to the same folder under your Home Assistant configuration directory. Restart Home Assistant in a test environment.
@@ -20,8 +26,6 @@ This independent community beta has been tested offline. A supervised hardware t
 4. Optionally select a **dedicated** switch, power meter in W, overload binary sensor, auto-off switch, camera and notification entity. Both protection inputs must read off if configured. An entity rename keeps its registry identity. Separate switch aliases pointing to the same outlet cannot be detected.
 5. For drying configure a matching preset in Anycubic Cloud. PLA starts at 45 °C, the other profiles at 0 (disabled). Verify the material, spool and dryer specifications before enabling a temperature. The selected preset must cover pre-drying, estimated print duration and a 60-minute reserve. No automatic extension is attempted.
 6. Install the card or call `anycubic_print_manager.status` with the manager sensor. Check the returned capabilities and archive before planning a supervised trial. Never run two schedulers for the same printer.
-
-The repository includes Marketplace metadata for an integration. Catalog listing and validation are separate from this source preview.
 
 ## Scheduling
 

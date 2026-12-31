@@ -2,6 +2,12 @@
 
 Beta per Home Assistant 2026.12 e Kobra S1. Una configurazione, un sensore, una prenotazione e un archivio separati per stampante. [Scheda per la dashboard](https://github.com/mancioshell/anycubic-print-manager-card).
 
+## Installazione con Marketplace (HACS)
+
+Da **Impostazioni → Marketplace**, collega GitHub e aggiungi `mancioshell/ha-anycubic-print-manager` come repository personalizzato. Apri **Anycubic Print Manager**, abilita se necessario le versioni beta e scarica la versione con tag. Riavvia Home Assistant se richiesto. Aggiungi l’integrazione da **Impostazioni → Dispositivi e servizi** e scegli il dispositivo di Anycubic Cloud.
+
+Scegli un solo metodo di installazione. Le istruzioni per la copia manuale servono a chi installa dai sorgenti.
+
 ## Prova in un ambiente separato
 
 1. Installa e configura [Anycubic Cloud di ljschmitt](https://github.com/ljschmitt/hass-anycubic_cloud_v3). La beta accetta per l’invio le versioni 0.5.7-beta.2 e 0.5.7-beta.5. L’account resta in Anycubic Cloud.
