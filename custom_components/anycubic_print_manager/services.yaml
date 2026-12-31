@@ -1,0 +1,78 @@
+status:
+  response:
+    optional: true
+  fields:
+    printer:
+      required: true
+      selector: {"entity":{"filter":{"domain":"sensor","integration":"anycubic_print_manager"}}}
+archive:
+  response:
+    optional: true
+  fields:
+    printer:
+      required: true
+      selector: {"entity":{"filter":{"domain":"sensor","integration":"anycubic_print_manager"}}}
+    upload_id:
+      required: true
+      selector: {"text":{}}
+remove:
+  response:
+    optional: true
+  fields:
+    printer:
+      required: true
+      selector: {"entity":{"filter":{"domain":"sensor","integration":"anycubic_print_manager"}}}
+    file_id:
+      required: true
+      selector: {"text":{}}
+schedule:
+  response:
+    optional: true
+  fields:
+    printer:
+      required: true
+      selector: {"entity":{"filter":{"domain":"sensor","integration":"anycubic_print_manager"}}}
+    file_id:
+      required: true
+      selector: {"text":{}}
+    confirmed:
+      required: true
+      selector: {"boolean":{}}
+    mode:
+      selector: {"select":{"options":["now","power","print"]}}
+    at:
+      selector: {"datetime":{}}
+    heat_seconds:
+      selector: {"number":{"min":0,"max":86400,"mode":"box"}}
+    minutes:
+      selector: {"number":{"min":0,"max":10080,"mode":"box"}}
+    slot:
+      selector: {"number":{"min":1,"max":4,"mode":"box"}}
+    power_off:
+      default: false
+      selector: {"boolean":{}}
+    auto_leveling:
+      default: true
+      selector: {"boolean":{}}
+    ai_detect:
+      default: true
+      selector: {"boolean":{}}
+    flow_calibration:
+      default: true
+      selector: {"boolean":{}}
+    vibration_compensation:
+      default: true
+      selector: {"boolean":{}}
+    camera_timelapse:
+      default: true
+      selector: {"boolean":{}}
+cancel:
+  response:
+    optional: true
+  fields:
+    printer:
+      required: true
+      selector: {"entity":{"filter":{"domain":"sensor","integration":"anycubic_print_manager"}}}
+    job_id:
+      required: true
+      selector: {"text":{}}

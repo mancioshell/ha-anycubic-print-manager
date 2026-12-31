@@ -1,0 +1,176 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Richiede un dispositivo Kobra S1 di Anycubic Cloud. Scegli solo una presa dedicata. Per l’asciugatura indica una temperatura verificata con un preset ACE corrispondente (35–65 °C). Usa 0 per disabilitarla.",
+        "data": {
+          "printer": "Stampante Anycubic Cloud",
+          "feed": "Alimentazione filamento",
+          "nozzle": "Ugello installato (mm)",
+          "power": "Presa dedicata",
+          "meter": "Sensore di potenza (W)",
+          "overload": "Allarme sovraccarico (on = blocca)",
+          "auto_off": "Spegnimento automatico della presa (on = blocca)",
+          "camera": "Videocamera",
+          "notify": "Entità per le notifiche",
+          "pla_temp": "Temperatura di asciugatura PLA",
+          "petg_temp": "Temperatura di asciugatura PETG",
+          "abs_temp": "Temperatura di asciugatura ABS",
+          "asa_temp": "Temperatura di asciugatura ASA"
+        }
+      }
+    },
+    "error": {
+      "not_ready": "Configura prima Anycubic Cloud.",
+      "unsupported": "Seleziona una Kobra S1 abilitata.",
+      "invalid_control": "Scegli entità registrate diverse tra loro.",
+      "shared_power": "La presa è già assegnata a un’altra stampante.",
+      "invalid_temperature": "Usa 0 oppure un intero da 35 a 65."
+    },
+    "abort": {
+      "already_configured": "Stampante già configurata."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Richiede un dispositivo Kobra S1 di Anycubic Cloud. Scegli solo una presa dedicata. Per l’asciugatura indica una temperatura verificata con un preset ACE corrispondente (35–65 °C). Usa 0 per disabilitarla.",
+        "data": {
+          "feed": "Alimentazione filamento",
+          "nozzle": "Ugello installato (mm)",
+          "power": "Presa dedicata",
+          "meter": "Sensore di potenza (W)",
+          "overload": "Allarme sovraccarico (on = blocca)",
+          "auto_off": "Spegnimento automatico della presa (on = blocca)",
+          "camera": "Videocamera",
+          "notify": "Entità per le notifiche",
+          "pla_temp": "Temperatura di asciugatura PLA",
+          "petg_temp": "Temperatura di asciugatura PETG",
+          "abs_temp": "Temperatura di asciugatura ABS",
+          "asa_temp": "Temperatura di asciugatura ASA"
+        }
+      }
+    },
+    "error": {
+      "not_ready": "Configura prima Anycubic Cloud.",
+      "unsupported": "Seleziona una Kobra S1 abilitata.",
+      "invalid_control": "Scegli entità registrate diverse tra loro.",
+      "shared_power": "La presa è già assegnata a un’altra stampante.",
+      "invalid_temperature": "Usa 0 oppure un intero da 35 a 65."
+    },
+    "abort": {
+      "in_use": "Attendi che il gestore sia attivo e senza lavori in corso."
+    }
+  },
+  "selector": {
+    "feed": {
+      "options": {
+        "auto": "Automatico",
+        "ace": "ACE principale",
+        "external": "Bobina esterna"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "manager": {
+        "name": "Gestore di stampa"
+      }
+    }
+  },
+  "services": {
+    "status": {
+      "name": "Leggi stato e archivio",
+      "description": "Restituisce metadati, impostazioni e telemetria.",
+      "fields": {
+        "printer": {
+          "name": "Sensore Print Manager"
+        }
+      }
+    },
+    "archive": {
+      "name": "Salva un allegato di Home Assistant",
+      "description": "Importa un file .gcode nella memoria privata.",
+      "fields": {
+        "printer": {
+          "name": "Sensore Print Manager"
+        },
+        "upload_id": {
+          "name": "ID allegato temporaneo HA"
+        }
+      }
+    },
+    "remove": {
+      "name": "Elimina file locale",
+      "description": "Rimuove definitivamente un file non prenotato.",
+      "fields": {
+        "printer": {
+          "name": "Sensore Print Manager"
+        },
+        "file_id": {
+          "name": "ID file in archivio"
+        }
+      }
+    },
+    "schedule": {
+      "name": "Prenota una stampa",
+      "description": "Avvia subito o scegli accensione o primo orario utile di stampa.",
+      "fields": {
+        "printer": {
+          "name": "Sensore Print Manager"
+        },
+        "file_id": {
+          "name": "ID file in archivio"
+        },
+        "confirmed": {
+          "name": "Confermo piatto, filamento, ugello, ventilazione e sorveglianza"
+        },
+        "mode": {
+          "name": "Modalità di avvio"
+        },
+        "at": {
+          "name": "Data e ora locale di HA"
+        },
+        "heat_seconds": {
+          "name": "Preasciugatura (secondi)"
+        },
+        "minutes": {
+          "name": "Durata stimata in minuti (0 = automatica)"
+        },
+        "slot": {
+          "name": "Slot ACE principale"
+        },
+        "power_off": {
+          "name": "Spegni a freddo se accesa da questa prenotazione"
+        },
+        "auto_leveling": {
+          "name": "Livellamento automatico"
+        },
+        "ai_detect": {
+          "name": "Rilevamento IA"
+        },
+        "flow_calibration": {
+          "name": "Calibrazione del flusso"
+        },
+        "vibration_compensation": {
+          "name": "Compensazione vibrazioni"
+        },
+        "camera_timelapse": {
+          "name": "Timelapse"
+        }
+      }
+    },
+    "cancel": {
+      "name": "Annulla una prenotazione in attesa",
+      "description": "Disponibile solo prima della preparazione.",
+      "fields": {
+        "printer": {
+          "name": "Sensore Print Manager"
+        },
+        "job_id": {
+          "name": "ID prenotazione"
+        }
+      }
+    }
+  }
+}

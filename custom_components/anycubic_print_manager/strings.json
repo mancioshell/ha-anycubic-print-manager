@@ -1,0 +1,176 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Requires a Kobra S1 from Anycubic Cloud. Select only a dedicated power switch. Set verified temperatures with matching ACE presets (35–65 °C). Use 0 to disable drying.",
+        "data": {
+          "printer": "Anycubic Cloud printer",
+          "feed": "Filament source",
+          "nozzle": "Installed nozzle (mm)",
+          "power": "Dedicated power switch",
+          "meter": "Power sensor (W)",
+          "overload": "Overload alarm (on = block)",
+          "auto_off": "Plug auto-off (on = block)",
+          "camera": "Printer camera",
+          "notify": "Notification entity",
+          "pla_temp": "PLA drying temperature",
+          "petg_temp": "PETG drying temperature",
+          "abs_temp": "ABS drying temperature",
+          "asa_temp": "ASA drying temperature"
+        }
+      }
+    },
+    "error": {
+      "not_ready": "Configure Anycubic Cloud first.",
+      "unsupported": "Select an enabled Kobra S1.",
+      "invalid_control": "Choose distinct registered entities.",
+      "shared_power": "Another printer uses this power switch.",
+      "invalid_temperature": "Use 0 or a whole number from 35 to 65."
+    },
+    "abort": {
+      "already_configured": "Printer already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Requires a Kobra S1 from Anycubic Cloud. Select only a dedicated power switch. Set verified temperatures with matching ACE presets (35–65 °C). Use 0 to disable drying.",
+        "data": {
+          "feed": "Filament source",
+          "nozzle": "Installed nozzle (mm)",
+          "power": "Dedicated power switch",
+          "meter": "Power sensor (W)",
+          "overload": "Overload alarm (on = block)",
+          "auto_off": "Plug auto-off (on = block)",
+          "camera": "Printer camera",
+          "notify": "Notification entity",
+          "pla_temp": "PLA drying temperature",
+          "petg_temp": "PETG drying temperature",
+          "abs_temp": "ABS drying temperature",
+          "asa_temp": "ASA drying temperature"
+        }
+      }
+    },
+    "error": {
+      "not_ready": "Configure Anycubic Cloud first.",
+      "unsupported": "Select an enabled Kobra S1.",
+      "invalid_control": "Choose distinct registered entities.",
+      "shared_power": "Another printer uses this power switch.",
+      "invalid_temperature": "Use 0 or a whole number from 35 to 65."
+    },
+    "abort": {
+      "in_use": "Wait for the manager to be loaded and idle."
+    }
+  },
+  "selector": {
+    "feed": {
+      "options": {
+        "auto": "Automatic",
+        "ace": "Primary ACE",
+        "external": "External spool"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "manager": {
+        "name": "Print manager"
+      }
+    }
+  },
+  "services": {
+    "status": {
+      "name": "Read status and library",
+      "description": "Return file metadata, settings and live telemetry.",
+      "fields": {
+        "printer": {
+          "name": "Print Manager sensor"
+        }
+      }
+    },
+    "archive": {
+      "name": "Store a Home Assistant upload",
+      "description": "Import an uploaded .gcode file into private storage.",
+      "fields": {
+        "printer": {
+          "name": "Print Manager sensor"
+        },
+        "upload_id": {
+          "name": "Temporary HA upload ID"
+        }
+      }
+    },
+    "remove": {
+      "name": "Delete a local file",
+      "description": "Permanently remove an unreserved file.",
+      "fields": {
+        "printer": {
+          "name": "Print Manager sensor"
+        },
+        "file_id": {
+          "name": "Archived file ID"
+        }
+      }
+    },
+    "schedule": {
+      "name": "Schedule a print",
+      "description": "Start now or choose a power-on or earliest print time.",
+      "fields": {
+        "printer": {
+          "name": "Print Manager sensor"
+        },
+        "file_id": {
+          "name": "Archived file ID"
+        },
+        "confirmed": {
+          "name": "I verified the bed, material, nozzle, ventilation and supervision"
+        },
+        "mode": {
+          "name": "Scheduling mode"
+        },
+        "at": {
+          "name": "Local date and time in HA"
+        },
+        "heat_seconds": {
+          "name": "Pre-drying (seconds)"
+        },
+        "minutes": {
+          "name": "Print estimate in minutes (0 = automatic)"
+        },
+        "slot": {
+          "name": "Primary ACE slot"
+        },
+        "power_off": {
+          "name": "Switch off after cooling if powered by this job"
+        },
+        "auto_leveling": {
+          "name": "Auto leveling"
+        },
+        "ai_detect": {
+          "name": "AI detection"
+        },
+        "flow_calibration": {
+          "name": "Flow calibration"
+        },
+        "vibration_compensation": {
+          "name": "Vibration compensation"
+        },
+        "camera_timelapse": {
+          "name": "Timelapse"
+        }
+      }
+    },
+    "cancel": {
+      "name": "Cancel a pending booking",
+      "description": "Only available before preparation begins.",
+      "fields": {
+        "printer": {
+          "name": "Print Manager sensor"
+        },
+        "job_id": {
+          "name": "Reservation ID"
+        }
+      }
+    }
+  }
+}
