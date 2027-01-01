@@ -39,11 +39,16 @@ def plan(item, params, user, now, zone, caps):
     if type(minutes) is not int or not 1 <= minutes <= 7 * 1440:
         raise ValueError("A valid print estimate is required.")
     mode = params.get("mode", "now")
-    if mode not in ("now", "power", "print") or (mode == "power" and not caps["plug"]):
+    if mode not in ("now", "power", "print", "finish") or (mode == "power" and not caps["plug"]):
         raise ValueError("Invalid scheduling mode for this printer.")
     if mode == "now" and params.get("at"):
         raise ValueError("Clear the date to start immediately.")
     heat = params.get("heat_seconds", 0)
+    material = profile(item["material"])
+    if params.get("dry_by_material"):
+        heat = caps.get("drying_minutes", {}).get(material, 0) * 60
+        if not heat:
+            raise ValueError("Configure a drying duration for this material first.")
     slot = params.get("slot")
     if type(heat) is not int or heat < 0 or heat > 86400 or (heat and heat < 60):
         raise ValueError("Drying must be disabled or at least one minute.")
@@ -65,12 +70,25 @@ def plan(item, params, user, now, zone, caps):
     if mode != "now" and not target:
         raise ValueError("Choose a date and time.")
     # 'print' is a not-before time. Allow five minutes for the cloud handshake.
-    start = now if mode == "now" else target - (heat + 300 if mode == "print" else 0)
+    if mode == "finish":
+        target -= minutes * 60
+    timed = mode in ("print", "finish")
+    start = now if mode == "now" else target - (heat + 300 if timed else 0)
     if mode != "now" and start <= now:
         raise ValueError("Not enough time for preparation. Choose a later time.")
     off = params.get("power_off", False)
     if type(off) is not bool or off and not caps["plug"]:
         raise ValueError("Automatic shutdown requires a dedicated switch.")
+    rates = {}
+    for key, maximum in (("price_kg", 10000), ("price_kwh", 1000), ("average_watts", 10000)):
+        rate = params.get(key, caps.get("rates", {}).get(key, 0))
+        if not isinstance(rate, (int, float)) or not 0 <= rate <= maximum:
+            raise ValueError("Invalid cost input.")
+        rates[key] = rate
+    watts = rates["average_watts"]
+    kwh = watts * (minutes * 60 + heat) / 3600000 if watts else None
+    grams = item.get("grams")
+    cost = costs(rates, grams, kwh, caps.get("currency", ""))
     return dict(
         id=secrets.token_hex(16),
         file_id=item["id"],
@@ -79,7 +97,13 @@ def plan(item, params, user, now, zone, caps):
         nozzle=item["nozzle"],
         mode=mode,
         start=start,
-        not_before=target if mode == "print" else None,
+        at=params.get("at"),
+        not_before=target if timed else None,
+        estimated_end=(target if timed else start + heat + 300) + minutes * 60,
+        dry_by_material=bool(params.get("dry_by_material")),
+        cost=cost,
+        rates=rates,
+        grams=grams,
         heat=heat,
         minutes=minutes,
         slot=slot,
@@ -91,6 +115,21 @@ def plan(item, params, user, now, zone, caps):
         changed=now,
         reason="",
         owned_power=False,
+    )
+
+
+def costs(rates, grams, kwh, currency):
+    filament = round(grams * rates["price_kg"] / 1000, 2) if grams and rates["price_kg"] else None
+    energy = (
+        round(kwh * rates["price_kwh"], 2) if kwh is not None and rates["price_kwh"] else None
+    )
+    total = round(filament + energy, 2) if None not in (filament, energy) else None
+    return dict(
+        filament=filament,
+        energy=energy,
+        total=total,
+        kwh=round(kwh, 5) if kwh is not None else None,
+        currency=currency,
     )
 
 

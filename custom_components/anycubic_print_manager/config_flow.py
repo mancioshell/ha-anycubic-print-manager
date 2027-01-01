@@ -42,6 +42,18 @@ def form(hass, options, initial=False):
                 {"min": 0, "max": 65, "step": 1, "mode": "box", "unit_of_measurement": "°C"}
             )
         )
+        key = material.lower() + "_minutes"
+        fields[p.Required(key, default=options.get(key, 0))] = s.NumberSelector(
+            {"min": 0, "max": 1440, "step": 1, "mode": "box", "unit_of_measurement": "min"}
+        )
+    for key, limit, step in (
+        ("price_kg", 10000, 0.01),
+        ("price_kwh", 1000, "any"),
+        ("average_watts", 10000, 1),
+    ):
+        fields[p.Required(key, default=options.get(key, 0))] = s.NumberSelector(
+            {"min": 0, "max": limit, "step": step, "mode": "box"}
+        )
     return p.Schema(fields)
 
 

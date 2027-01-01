@@ -51,6 +51,9 @@ class Archive:
         self.booking = self.root / "reservation.json"
 
     def initialize(self):
+        return self.read_state()[0]
+
+    def read_state(self):
         for d in (self.root.parent, self.root, self.files):
             if d.is_symlink():
                 raise ValueError("Invalid archive path.")
@@ -58,14 +61,14 @@ class Archive:
         if self.booking.is_symlink():
             raise ValueError("Invalid booking path.")
         if not self.booking.exists():
-            return None
+            return None, [], []
         data = json.loads(self.booking.read_text(encoding="utf-8"))
-        if data.get("schema") != 1:
+        if data.get("schema") not in (1, 2):
             raise ValueError("Unsupported booking format.")
-        return data["job"]
+        return data["job"], data.get("queue", []), data.get("history", [])
 
-    def save(self, job):
-        atomic(self.booking, {"schema": 1, "job": job})
+    def save(self, job, queue=(), history=()):
+        atomic(self.booking, {"schema": 2, "job": job, "queue": queue, "history": history})
 
     def path(self, ident, extension=".gcode"):
         if not isinstance(ident, str) or not IDENT.fullmatch(ident):

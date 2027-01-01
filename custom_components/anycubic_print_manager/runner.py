@@ -18,6 +18,27 @@ def checked_bytes(archive, ident):
     return item["name"], data
 
 
+class Energy:
+    """Integrate power samples only if coverage is continuous and in watts."""
+
+    def __init__(self):
+        self.previous = None
+        self.kwh = 0.0
+        self.valid = True
+
+    def add(self, seconds, watts):
+        if watts is None or not 0 <= watts <= 10000:
+            self.valid = False
+            return
+        if self.previous:
+            stamp, last = self.previous
+            elapsed = seconds - stamp
+            if not 0 <= elapsed <= 60:
+                self.valid = False
+            self.kwh += (watts + last) * elapsed / 7200000
+        self.previous = (seconds, watts)
+
+
 class Runner:
     def __init__(self, manager):
         self.m = manager
@@ -29,6 +50,28 @@ class Runner:
         self.count = None
         self.job_stamp = None
         self.submitted = False
+        self.energy = Energy()
+
+    def sample(self):
+        try:
+            target = self.c.control("meter")
+            state = self.hass.states.get(target) if target else None
+            if (
+                not state
+                or state.attributes.get("unit_of_measurement") != "W"
+                or not -2 <= time.time() - state.last_reported.timestamp() <= 300
+            ):
+                self.energy.valid = False
+                return
+            self.energy.add(time.monotonic(), value(state))
+        except Exception:
+            # A meter fault must not interrupt a print.
+            self.energy.valid = False
+
+    async def meter(self):
+        while self.energy.valid:
+            await asyncio.sleep(15)
+            self.sample()
 
     async def until(self, predicate, timeout, interval=3):
         deadline = time.monotonic() + timeout
@@ -251,6 +294,9 @@ class Runner:
 
     async def monitor(self):
         await self.until(lambda: self.active() or self.completed(), 1200, 5)
+        if self.active():
+            await self.m.phase("monitoring", printing_at=time.time())
+            await self.m.notify("Printer activity detected after submission.", "started")
         limit = time.monotonic() + self.job["minutes"] * 90 + 7200
         warned = False
         idle_since = None
@@ -307,10 +353,14 @@ class Runner:
             )
 
     async def execute(self):
+        monitor = None
         try:
             self.c.bind()
             if not self.c.capabilities()["compatible"]:
                 raise ValueError("Incompatible Anycubic Cloud version.")
+            if self.c.settings.get("meter"):
+                self.sample()
+                monitor = asyncio.create_task(self.meter())
             await self.prepare()
             await self.m.phase("uploading")
             name, content = await self.m.io(checked_bytes, self.m.archive, self.job["file_id"])
@@ -332,8 +382,16 @@ class Runner:
                     "Missing acknowledgement. Watching the printer without resending."
                 )
             await self.monitor()
-            await self.m.phase("completed")
+            self.sample()
+            await self.m.phase(
+                "completed",
+                meter_kwh=round(self.energy.kwh, 5) if monitor and self.energy.valid else None,
+            )
         except Exception:
             if not self.submitted and not self.m.stopping:
                 await self.stop_dryer()
             raise
+        finally:
+            if monitor:
+                monitor.cancel()
+                await asyncio.gather(monitor, return_exceptions=True)

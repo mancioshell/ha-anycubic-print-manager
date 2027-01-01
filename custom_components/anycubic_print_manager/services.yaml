@@ -31,7 +31,7 @@ schedule:
       required: true
       selector: {"boolean":{}}
     mode:
-      selector: {"select":{"options":["now","power","print"]}}
+      selector: {"select":{"options":["now","power","print","finish"]}}
     at:
       selector: {"datetime":{}}
     heat_seconds:
@@ -58,6 +58,18 @@ schedule:
     camera_timelapse:
       default: true
       selector: {"boolean":{}}
+    dry_by_material:
+      selector: {"boolean":{}}
+    price_kg:
+      selector: {"number": {"min": 0, "max": 10000, "mode": "box", "step": 0.01}}
+    price_kwh:
+      selector: {"number": {"min": 0, "max": 1000, "mode": "box", "step": "any"}}
+    average_watts:
+      selector: {"number": {"min": 0, "max": 10000, "mode": "box", "step": 1}}
+    enqueue:
+      selector: {"boolean":{}}
+    queued_id:
+      selector: {"text":{}}
 cancel:
   fields:
     printer:
@@ -65,4 +77,57 @@ cancel:
       selector: {"entity":{"filter":{"domain":"sensor","integration":"anycubic_print_manager"}}}
     job_id:
       required: true
+      selector: {"text":{}}
+camera_info:
+  fields:
+    printer:
+      required: true
+      selector: {"entity":{"filter":{"domain":"sensor","integration":"anycubic_print_manager"}}}
+preview:
+  fields:
+    printer:
+      required: true
+      selector: {"entity":{"filter":{"domain":"sensor","integration":"anycubic_print_manager"}}}
+    file_id:
+      required: true
+      selector: {"text":{}}
+    mode:
+      selector: {"select":{"options":["now","power","print","finish"]}}
+    at:
+      selector: {"datetime":{}}
+    heat_seconds:
+      selector: {"number":{"min":0,"max":86400,"mode":"box"}}
+    minutes:
+      selector: {"number":{"min":0,"max":10080,"mode":"box"}}
+    slot:
+      selector: {"number":{"min":1,"max":4,"mode":"box"}}
+    power_off:
+      default: false
+      selector: {"boolean":{}}
+    auto_leveling:
+      default: true
+      selector: {"boolean":{}}
+    ai_detect:
+      default: true
+      selector: {"boolean":{}}
+    flow_calibration:
+      default: true
+      selector: {"boolean":{}}
+    vibration_compensation:
+      default: true
+      selector: {"boolean":{}}
+    camera_timelapse:
+      default: true
+      selector: {"boolean":{}}
+    dry_by_material:
+      selector: {"boolean":{}}
+    price_kg:
+      selector: {"number": {"min": 0, "max": 10000, "mode": "box", "step": 0.01}}
+    price_kwh:
+      selector: {"number": {"min": 0, "max": 1000, "mode": "box", "step": "any"}}
+    average_watts:
+      selector: {"number": {"min": 0, "max": 10000, "mode": "box", "step": 1}}
+    enqueue:
+      selector: {"boolean":{}}
+    queued_id:
       selector: {"text":{}}

@@ -16,13 +16,21 @@ PLATFORMS = [Platform.SENSOR]
 FILE = {p.Required("file_id"): p.Match(r"^[0-9a-f]{64}$")}
 SCHEMAS = {
     "status": {},
+    "camera_info": {},
     "archive": {p.Required("upload_id"): p.Match(r"^[0-9a-f]{32}$")},
     "remove": FILE,
     "cancel": {p.Required("job_id"): p.Match(r"^[0-9a-f]{32}$")},
     "schedule": {
         **FILE,
         p.Required("confirmed"): bool,
-        p.Optional("mode"): p.In(["now", "power", "print"]),
+        p.Optional("mode"): p.In(["now", "power", "print", "finish"]),
+        p.Optional("enqueue"): bool,
+        p.Optional("queued_id"): p.Match(r"^[0-9a-f]{32}$"),
+        p.Optional("dry_by_material"): bool,
+        **{
+            p.Optional(key): p.All(p.Coerce(float), p.Range(min=0, max=n))
+            for key, n in (("price_kg", 10000), ("price_kwh", 1000), ("average_watts", 10000))
+        },
         p.Optional("at"): str,
         **{
             p.Optional(key): p.All(p.Coerce(int), p.Range(min=0, max=n))
@@ -30,6 +38,9 @@ SCHEMAS = {
         },
         **{p.Optional(key): bool for key in (*FLAGS, "power_off")},
     },
+}
+SCHEMAS["preview"] = {
+    key: value for key, value in SCHEMAS["schedule"].items() if str(key) != "confirmed"
 }
 
 

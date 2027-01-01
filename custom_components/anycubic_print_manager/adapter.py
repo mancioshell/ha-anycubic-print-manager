@@ -23,7 +23,8 @@ def lookup(hass, device_id):
         raise ValueError("This device is not registered by Anycubic Cloud.")
     model = model_id(device.model)
     candidates = []
-    for eid in device.config_entries:
+    primary = getattr(device, "config_entry_id", None)
+    for eid in (primary,) if primary else device.config_entries:
         entry = hass.config_entries.async_get_entry(eid)
         if not entry or entry.domain != UPSTREAM:
             continue
@@ -44,6 +45,7 @@ def lookup(hass, device_id):
         coordinator.anycubic_api,
         printer,
         coordinator.entry.options,
+        coordinator.entry.entry_id,
     )
 
 
@@ -77,13 +79,29 @@ class Cloud:
         self.bind()
 
     def bind(self):
-        device, key, self.model, self.version, self.api, self.printer, self.upstream_options = (
-            lookup(self.hass, self.device_id)
-        )
+        (
+            device,
+            key,
+            self.model,
+            self.version,
+            self.api,
+            self.printer,
+            self.upstream_options,
+            self.cloud_entry_id,
+        ) = lookup(self.hass, self.device_id)
         if key != self.entry.unique_id:
             raise ValueError("The printer identity changed.")
         self.entities = registered(self.hass, self.device_id)
         self.name = device.name_by_user or device.name or self.entry.title
+
+    def camera_info(self):
+        """Only return the upstream routing pair to the requesting administrator."""
+        self.bind()
+        if self.version not in SUPPORTED or not callable(
+            getattr(self.printer, "get_camera_session", None)
+        ):
+            raise ValueError("This version of Anycubic Cloud has no supported viewer.")
+        return {"config_entry": self.cloud_entry_id, "printer_id": self.printer.id}
 
     def control(self, key):
         """Resolve optional entities by registry ID so renames do not redirect power."""
@@ -145,6 +163,18 @@ class Cloud:
                 for k in ("PLA", "PETG", "ASA", "ABS")
             },
             presets=self.presets() if ace else [],
+            planning=2,
+            drying_minutes={
+                k: int(self.settings.get(k.lower() + "_minutes", 0))
+                for k in ("PLA", "PETG", "ASA", "ABS")
+            },
+            currency=self.hass.config.currency or "",
+            rates={
+                key: self.settings.get(key, 0)
+                for key in ("price_kg", "price_kwh", "average_watts")
+            },
+            cloud_camera=self.version in SUPPORTED
+            and callable(getattr(self.printer, "get_camera_session", None)),
             camera=self.control("camera"),
             power_meter=self.control("meter"),
         )
@@ -163,6 +193,7 @@ class Cloud:
             nozzle_temp=value(self.state("curr_nozzle_temp")),
             bed_temp=value(self.state("curr_hotbed_temp")),
             ace_temp=value(self.state("ace_current_temperature")),
+            humidity=value(self.state("ace_humidity")),
             progress=value(self.state("job_progress")),
             remaining=value(self.state("job_time_remaining")),
             drying=self.status("dry_status_is_drying") == "on",

@@ -227,7 +227,7 @@ class AsyncChecks(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(HomeAssistantError):
                 await admin(hass, uid)
         await async_setup(hass, {})
-        self.assertEqual(hass.services.async_register.call_count, 5)
+        self.assertEqual(hass.services.async_register.call_count, len(SCHEMAS))
         for call in hass.services.async_register.call_args_list:
             self.assertEqual(call.args[0], DOMAIN)
             if call.args[1] == "schedule":

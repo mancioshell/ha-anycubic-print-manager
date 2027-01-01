@@ -11,12 +11,19 @@
           "meter": "Sensore di potenza (W)",
           "overload": "Allarme sovraccarico (on = blocca)",
           "auto_off": "Spegnimento automatico della presa (on = blocca)",
-          "camera": "Videocamera",
+          "camera": "Videocamera esterna (facoltativa)",
           "notify": "Entità per le notifiche",
           "pla_temp": "Temperatura di asciugatura PLA",
           "petg_temp": "Temperatura di asciugatura PETG",
           "abs_temp": "Temperatura di asciugatura ABS",
-          "asa_temp": "Temperatura di asciugatura ASA"
+          "asa_temp": "Temperatura di asciugatura ASA",
+          "pla_minutes": "PLA preasciugatura (min)",
+          "petg_minutes": "PETG preasciugatura (min)",
+          "abs_minutes": "ABS preasciugatura (min)",
+          "asa_minutes": "ASA preasciugatura (min)",
+          "price_kg": "Prezzo filamento al kg",
+          "price_kwh": "Prezzo energia al kWh",
+          "average_watts": "Potenza media (W)"
         }
       }
     },
@@ -42,12 +49,19 @@
           "meter": "Sensore di potenza (W)",
           "overload": "Allarme sovraccarico (on = blocca)",
           "auto_off": "Spegnimento automatico della presa (on = blocca)",
-          "camera": "Videocamera",
+          "camera": "Videocamera esterna (facoltativa)",
           "notify": "Entità per le notifiche",
           "pla_temp": "Temperatura di asciugatura PLA",
           "petg_temp": "Temperatura di asciugatura PETG",
           "abs_temp": "Temperatura di asciugatura ABS",
-          "asa_temp": "Temperatura di asciugatura ASA"
+          "asa_temp": "Temperatura di asciugatura ASA",
+          "pla_minutes": "PLA preasciugatura (min)",
+          "petg_minutes": "PETG preasciugatura (min)",
+          "abs_minutes": "ABS preasciugatura (min)",
+          "asa_minutes": "ASA preasciugatura (min)",
+          "price_kg": "Prezzo filamento al kg",
+          "price_kwh": "Prezzo energia al kWh",
+          "average_watts": "Potenza media (W)"
         }
       }
     },
@@ -114,7 +128,7 @@
     },
     "schedule": {
       "name": "Prenota una stampa",
-      "description": "Avvia subito o scegli accensione o primo orario utile di stampa.",
+      "description": "Prenota, accoda o conferma un lavoro. L’orario di fine è indicativo.",
       "fields": {
         "printer": {
           "name": "Sensore Print Manager"
@@ -157,6 +171,24 @@
         },
         "camera_timelapse": {
           "name": "Timelapse"
+        },
+        "dry_by_material": {
+          "name": "Usa durata di asciugatura del materiale"
+        },
+        "price_kg": {
+          "name": "Prezzo filamento al kg"
+        },
+        "price_kwh": {
+          "name": "Prezzo energia al kWh"
+        },
+        "average_watts": {
+          "name": "Potenza media (W)"
+        },
+        "enqueue": {
+          "name": "In coda fino a nuova conferma"
+        },
+        "queued_id": {
+          "name": "ID prenotazione in coda"
         }
       }
     },
@@ -169,6 +201,78 @@
         },
         "job_id": {
           "name": "ID prenotazione"
+        }
+      }
+    },
+    "camera_info": {
+      "name": "Individua la videocamera integrata",
+      "description": "Restituisce i riferimenti per il lettore senza aprire il video.",
+      "fields": {
+        "printer": {
+          "name": "Sensore Print Manager"
+        }
+      }
+    },
+    "preview": {
+      "name": "Anteprima del piano di stampa",
+      "description": "Stima tempi, preset ACE e costi senza prenotare.",
+      "fields": {
+        "printer": {
+          "name": "Sensore Print Manager"
+        },
+        "file_id": {
+          "name": "ID file in archivio"
+        },
+        "mode": {
+          "name": "Modalità di avvio"
+        },
+        "at": {
+          "name": "Data e ora locale di HA"
+        },
+        "heat_seconds": {
+          "name": "Preasciugatura (secondi)"
+        },
+        "minutes": {
+          "name": "Durata stimata in minuti (0 = automatica)"
+        },
+        "slot": {
+          "name": "Slot ACE principale"
+        },
+        "power_off": {
+          "name": "Spegni a freddo se accesa da questa prenotazione"
+        },
+        "auto_leveling": {
+          "name": "Livellamento automatico"
+        },
+        "ai_detect": {
+          "name": "Rilevamento IA"
+        },
+        "flow_calibration": {
+          "name": "Calibrazione del flusso"
+        },
+        "vibration_compensation": {
+          "name": "Compensazione vibrazioni"
+        },
+        "camera_timelapse": {
+          "name": "Timelapse"
+        },
+        "dry_by_material": {
+          "name": "Usa durata di asciugatura del materiale"
+        },
+        "price_kg": {
+          "name": "Prezzo filamento al kg"
+        },
+        "price_kwh": {
+          "name": "Prezzo energia al kWh"
+        },
+        "average_watts": {
+          "name": "Potenza media (W)"
+        },
+        "enqueue": {
+          "name": "In coda fino a nuova conferma"
+        },
+        "queued_id": {
+          "name": "ID prenotazione in coda"
         }
       }
     }

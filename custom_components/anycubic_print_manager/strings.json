@@ -11,12 +11,19 @@
           "meter": "Power sensor (W)",
           "overload": "Overload alarm (on = block)",
           "auto_off": "Plug auto-off (on = block)",
-          "camera": "Printer camera",
+          "camera": "External camera (optional)",
           "notify": "Notification entity",
           "pla_temp": "PLA drying temperature",
           "petg_temp": "PETG drying temperature",
           "abs_temp": "ABS drying temperature",
-          "asa_temp": "ASA drying temperature"
+          "asa_temp": "ASA drying temperature",
+          "pla_minutes": "PLA pre-drying (min)",
+          "petg_minutes": "PETG pre-drying (min)",
+          "abs_minutes": "ABS pre-drying (min)",
+          "asa_minutes": "ASA pre-drying (min)",
+          "price_kg": "Filament price per kg",
+          "price_kwh": "Energy price per kWh",
+          "average_watts": "Average power (W)"
         }
       }
     },
@@ -47,7 +54,14 @@
           "pla_temp": "[%key:component::anycubic_print_manager::config::step::user::data::pla_temp%]",
           "petg_temp": "[%key:component::anycubic_print_manager::config::step::user::data::petg_temp%]",
           "abs_temp": "[%key:component::anycubic_print_manager::config::step::user::data::abs_temp%]",
-          "asa_temp": "[%key:component::anycubic_print_manager::config::step::user::data::asa_temp%]"
+          "asa_temp": "[%key:component::anycubic_print_manager::config::step::user::data::asa_temp%]",
+          "pla_minutes": "[%key:component::anycubic_print_manager::config::step::user::data::pla_minutes%]",
+          "petg_minutes": "[%key:component::anycubic_print_manager::config::step::user::data::petg_minutes%]",
+          "abs_minutes": "[%key:component::anycubic_print_manager::config::step::user::data::abs_minutes%]",
+          "asa_minutes": "[%key:component::anycubic_print_manager::config::step::user::data::asa_minutes%]",
+          "price_kg": "[%key:component::anycubic_print_manager::config::step::user::data::price_kg%]",
+          "price_kwh": "[%key:component::anycubic_print_manager::config::step::user::data::price_kwh%]",
+          "average_watts": "[%key:component::anycubic_print_manager::config::step::user::data::average_watts%]"
         }
       }
     },
@@ -114,7 +128,7 @@
     },
     "schedule": {
       "name": "Schedule a print",
-      "description": "Start now or choose a power-on or earliest print time.",
+      "description": "Schedule, queue or confirm a job. Finish time is an estimate.",
       "fields": {
         "printer": {
           "name": "Print Manager sensor"
@@ -157,6 +171,24 @@
         },
         "camera_timelapse": {
           "name": "Timelapse"
+        },
+        "dry_by_material": {
+          "name": "Use material drying duration"
+        },
+        "price_kg": {
+          "name": "Filament price per kg"
+        },
+        "price_kwh": {
+          "name": "Energy price per kWh"
+        },
+        "average_watts": {
+          "name": "Average power (W)"
+        },
+        "enqueue": {
+          "name": "Hold in queue until confirmed"
+        },
+        "queued_id": {
+          "name": "Queued reservation ID"
         }
       }
     },
@@ -169,6 +201,78 @@
         },
         "job_id": {
           "name": "Reservation ID"
+        }
+      }
+    },
+    "camera_info": {
+      "name": "Identify the printer camera",
+      "description": "Return viewer routing information without opening video.",
+      "fields": {
+        "printer": {
+          "name": "Print Manager sensor"
+        }
+      }
+    },
+    "preview": {
+      "name": "Preview print plan",
+      "description": "Estimate timing, ACE preset and costs without scheduling.",
+      "fields": {
+        "printer": {
+          "name": "Print Manager sensor"
+        },
+        "file_id": {
+          "name": "Archived file ID"
+        },
+        "mode": {
+          "name": "Scheduling mode"
+        },
+        "at": {
+          "name": "Local date and time in HA"
+        },
+        "heat_seconds": {
+          "name": "Pre-drying (seconds)"
+        },
+        "minutes": {
+          "name": "Print estimate in minutes (0 = automatic)"
+        },
+        "slot": {
+          "name": "Primary ACE slot"
+        },
+        "power_off": {
+          "name": "Switch off after cooling if powered by this job"
+        },
+        "auto_leveling": {
+          "name": "Auto leveling"
+        },
+        "ai_detect": {
+          "name": "AI detection"
+        },
+        "flow_calibration": {
+          "name": "Flow calibration"
+        },
+        "vibration_compensation": {
+          "name": "Vibration compensation"
+        },
+        "camera_timelapse": {
+          "name": "Timelapse"
+        },
+        "dry_by_material": {
+          "name": "Use material drying duration"
+        },
+        "price_kg": {
+          "name": "Filament price per kg"
+        },
+        "price_kwh": {
+          "name": "Energy price per kWh"
+        },
+        "average_watts": {
+          "name": "Average power (W)"
+        },
+        "enqueue": {
+          "name": "Hold in queue until confirmed"
+        },
+        "queued_id": {
+          "name": "Queued reservation ID"
         }
       }
     }
