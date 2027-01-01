@@ -1,10 +1,40 @@
 # Anycubic Print Manager
 
-**0.2.0-beta.1** · Home Assistant 2026.12+ · Kobra S1 · [Guida italiana](README.it.md)
+[![Release](https://img.shields.io/github/v/release/mancioshell/ha-anycubic-print-manager?include_prereleases&label=beta)](https://github.com/mancioshell/ha-anycubic-print-manager/releases) [![Checks](https://github.com/mancioshell/ha-anycubic-print-manager/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/mancioshell/ha-anycubic-print-manager/actions/workflows/checks.yml) [![GPL-3.0](https://img.shields.io/github/license/mancioshell/ha-anycubic-print-manager)](https://github.com/mancioshell/ha-anycubic-print-manager/blob/main/LICENSE) [![Card asset downloads](https://img.shields.io/github/downloads/mancioshell/anycubic-print-manager-card/total?label=card%20downloads)](https://github.com/mancioshell/anycubic-print-manager-card/releases)
 
-Keep a private G-code library in Home Assistant, choose a start time and prepare your printer with optional power and filament drying. Each printer has its own files, status sensor and one armed reservation plus a persistent queue. The [companion card](https://github.com/mancioshell/anycubic-print-manager-card) provides the dashboard controls and an offline demo.
+Keep G-code in Home Assistant and schedule a Kobra S1 print. Prepare a dedicated plug and ACE dryer if available. Each printer has its own library and supervised queue.
 
-This independent community beta has been tested offline. A supervised hardware trial is still required. Use only trusted, inspected G-code. A local summary or bed outline cannot validate machine instructions.
+**[Try the interactive demo](https://mancioshell.github.io/anycubic-print-manager-card/?lang=en)** · [Dashboard card](https://github.com/mancioshell/anycubic-print-manager-card) · [Roadmap](ROADMAP.md) · [Discussions](https://github.com/mancioshell/ha-anycubic-print-manager/discussions) · [Italiano](README.it.md)
+
+<!-- ha-marketplace:exclude-start -->
+
+[![Open the integration in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mancioshell&repository=ha-anycubic-print-manager&category=integration)
+
+Custom repository · Enable pre-releases. Install Anycubic Cloud first, then Print Manager and finally the optional card.
+
+<!-- ha-marketplace:exclude-end -->
+
+## Try it without a printer
+
+Open the [simulator](https://mancioshell.github.io/anycubic-print-manager-card/?lang=en), choose **Review print** and confirm the sample booking. Use the simulation controls to step through preparation, printing and completion. You can also hold a second file in the queue. The simulator runs in memory using fictional data. Selected files stay in your browser and live video is disabled.
+
+<details>
+<summary>Watch a simulated print from booking to history (GIF)</summary>
+
+![Review, booking, preparation, progress and completed job](https://raw.githubusercontent.com/mancioshell/anycubic-print-manager-card/main/docs/walkthrough.gif)
+
+</details>
+
+## Compatibility and test coverage
+
+| Component | Beta support |
+| --- | --- |
+| Home Assistant | 2026.12+ with an administrator account. Installation and read-only previews verified on Container 2026.12.3. |
+| Print Manager | Integration **0.2.0-beta.1** with card **0.2.0-beta.2**. |
+| [Anycubic Cloud by ljschmitt](https://github.com/ljschmitt/hass-anycubic_cloud_v3) | Required. Print submission is enabled only on **0.5.7-beta.2** and **0.5.7-beta.5**. |
+| Kobra S1 | Firmware 2.7.3.7 on the reference setup. A complete supervised print with this manager is still pending. |
+| Filament | Single material, external spool or one primary ACE with slots 1–4. Reference setup uses ACE 2 Pro. |
+| Camera | Cloud viewer tested with simulated sessions. Live video needs hardware verification. Optional external Home Assistant camera. |
 
 ## Requirements
 
@@ -22,19 +52,22 @@ An optional Home Assistant `camera.*` entity can be selected in the integration 
 
 ## Planning and activity in 0.2.0-beta.1
 
-Use both Print Manager packages at this version to enable all features. The dashboard demo uses fictional values and disables live video.
+The dashboard offers **Now**, **Power on at** and **Print from**. Estimated completion is shown in the review.
 
-- **Finish by** works backwards from the print estimate, drying and five minutes for connection. Delays remain possible. Review the timeline before confirming.
 - **Hold in queue** saves up to 25 plans per printer in preparation-time order. Only one job can be armed. In **Activity**, clear the bed, review a queued plan, adjust past times and confirm. No automatic chaining or replay. The last 100 outcomes include cancellations and interrupted jobs. Reusing settings always requires a new review.
 - Set pre-drying minutes for each material in the integration options. Zero disables its automatic duration. Opt in on each job. The shortest matching ACE preset must cover pre-drying, printing and a 60-minute reserve. Humidity is informational.
 - Configure price per kg, price per kWh and average watts in the integration or edit them in **Print options**. Zero leaves a value unspecified. The estimate uses slicer grams and average power across pre-drying and printing. The total requires both components. After completion a continuous W sensor can replace estimated energy with a sample-based calculation over the managed cycle, including cooling when monitored. Filament remains an estimate.
 - Preparation, detected print activity, completion and errors update a persistent notification and the optional notify entity. Use the `anycubic_print_manager_job` event for further automation.
+
+<!-- ha-marketplace:exclude-start -->
 
 ## Install through Marketplace (HACS)
 
 In **Settings → Marketplace**, connect GitHub and add `mancioshell/ha-anycubic-print-manager` as a custom integration repository. Open **Anycubic Print Manager**, enable beta versions if needed, select the tagged beta and download it. Restart Home Assistant if prompted. Add the integration under **Settings → Devices & services** and choose your existing Cloud device.
 
 Use only one installation method. This repository is available as a custom source. An automatic catalog listing is separate.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Install from source
 
@@ -49,12 +82,12 @@ Use only one installation method. This repository is available as a custom sourc
 
 | Mode | Meaning |
 | --- | --- |
-| `finish` | Aim to finish at the chosen time using the estimated print duration. |
+| `finish` | Legacy action only. The current card displays the corresponding print start when reviewing an older queued plan. |
 | `now` | Begin preparation after explicit confirmation. |
 | `power` | Start the dedicated switch and preparation at the selected time. |
 | `print` | Begin preparation five minutes plus the drying interval early. Hold printing until the selected time. Connection, heating and upload can delay submission. |
 
-Local times use the Home Assistant time zone. Ambiguous or nonexistent local times are rejected. Only future reservations with time for preparation are accepted. A pending booking is restored after restart, with a start grace period of less than 60 seconds. A restart during an active cycle marks it interrupted. Check the printer, heater and power manually. The manager never replays an in-flight command. A preparation overrun of more than 20 minutes beyond the planned print threshold blocks submission.
+Local times use the Home Assistant time zone. Ambiguous or nonexistent local times are rejected. Only future reservations with time for preparation are accepted. Inspect trusted G-code in the slicer, verify the clear bed, filament and nozzle and arrange ventilation and supervision before confirming. A pending booking is restored after restart, with a start grace period of less than 60 seconds. A restart during an active cycle marks it interrupted. Check the printer, heater and power manually. The manager never replays an in-flight command. A preparation overrun of more than 20 minutes beyond the planned print threshold blocks submission.
 
 Power-off after cooling is opt-in. The manager must have switched the printer on itself. It checks print history, idle status, temperatures, dryer state and switch ownership. Failure or ambiguity can leave power or an existing dryer timer running. Keep an operator present and use the printer controls if intervention is needed.
 
@@ -67,3 +100,7 @@ The local archive is under `<config>/anycubic_print_manager/<entry_id>/`, outsid
 See [architecture and action contract](docs/architecture.md) and [verification guide](docs/verification.md). The [Home Assistant manifest documentation](https://contributors.home-assistant.io/core/integrations/manifest/#dependencies) describes dependency setup. This project has no separate broker, credentials or background daemon.
 
 Released under [GPL-3.0-only](LICENSE). Anycubic and Home Assistant are trademarks of their respective owners. This project is independent of the manufacturers and upstream maintainers.
+
+## Get help and contribute
+
+Use [Discussions](https://github.com/mancioshell/ha-anycubic-print-manager/discussions) for setup help and the [issue forms](https://github.com/mancioshell/ha-anycubic-print-manager/issues/new/choose) for bugs or feature requests. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) before sharing examples. Keep G-code, tokens, device IDs and raw diagnostics private.

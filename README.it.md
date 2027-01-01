@@ -1,6 +1,40 @@
 # Anycubic Print Manager
 
-Beta per Home Assistant 2026.12 e Kobra S1. Configurazione, sensore, coda e archivio separati per stampante. [Scheda per la dashboard](https://github.com/mancioshell/anycubic-print-manager-card).
+[![Release](https://img.shields.io/github/v/release/mancioshell/ha-anycubic-print-manager?include_prereleases&label=beta)](https://github.com/mancioshell/ha-anycubic-print-manager/releases) [![Checks](https://github.com/mancioshell/ha-anycubic-print-manager/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/mancioshell/ha-anycubic-print-manager/actions/workflows/checks.yml) [![GPL-3.0](https://img.shields.io/github/license/mancioshell/ha-anycubic-print-manager)](https://github.com/mancioshell/ha-anycubic-print-manager/blob/main/LICENSE) [![Card asset downloads](https://img.shields.io/github/downloads/mancioshell/anycubic-print-manager-card/total?label=card%20downloads)](https://github.com/mancioshell/anycubic-print-manager-card/releases)
+
+Conserva i G-code in Home Assistant e prenota la stampa sulla Kobra S1. Puoi gestire anche la presa dedicata e l’asciugatura ACE. Ogni stampante ha un archivio e una coda separati.
+
+**[Prova la demo interattiva](https://mancioshell.github.io/anycubic-print-manager-card/?lang=it)** · [Scheda](https://github.com/mancioshell/anycubic-print-manager-card) · [Roadmap](ROADMAP.md) · [Discussioni](https://github.com/mancioshell/ha-anycubic-print-manager/discussions) · [English](README.md)
+
+<!-- ha-marketplace:exclude-start -->
+
+[![Apri l’integrazione nel Marketplace di Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mancioshell&repository=ha-anycubic-print-manager&category=integration)
+
+Repository personalizzato · Abilita le versioni beta. Installa prima Anycubic Cloud, poi Print Manager e infine la scheda facoltativa.
+
+<!-- ha-marketplace:exclude-end -->
+
+## Prova senza stampante
+
+Apri il [simulatore](https://mancioshell.github.io/anycubic-print-manager-card/?lang=it), scegli **Rivedi stampa** e conferma la prenotazione di esempio. Usa i comandi della simulazione per passare dalla preparazione alla stampa e allo storico. Puoi anche tenere un secondo file in coda. La demo usa dati fittizi in memoria. I file selezionati restano nel browser e il video è disattivato.
+
+<details>
+<summary>Guarda la simulazione dalla prenotazione allo storico (GIF)</summary>
+
+![Anteprima, prenotazione, preparazione, stampa ed esito](https://raw.githubusercontent.com/mancioshell/anycubic-print-manager-card/main/docs/walkthrough.gif)
+
+</details>
+
+## Compatibilità e verifiche
+
+| Componente | Supporto nella beta |
+| --- | --- |
+| Home Assistant | 2026.12+ con account amministratore. Installazione e anteprime in sola lettura verificate su Container 2026.12.3. |
+| Print Manager | Integrazione **0.2.0-beta.1** con scheda **0.2.0-beta.2**. |
+| [Anycubic Cloud di ljschmitt](https://github.com/ljschmitt/hass-anycubic_cloud_v3) | Necessario. Avvio della stampa abilitato solo con **0.5.7-beta.2** e **0.5.7-beta.5**. |
+| Kobra S1 | Firmware 2.7.3.7 sulla macchina di riferimento. Resta da verificare un ciclo fisico completo e sorvegliato con questo gestore. |
+| Filamento | Un materiale, bobina esterna o un solo ACE principale con slot 1–4. La configurazione di riferimento usa ACE 2 Pro. |
+| Videocamera | Lettore Cloud verificato con sessioni simulate. Video reale da verificare. Videocamera esterna di Home Assistant facoltativa. |
 
 ## Ringraziamenti e videocamera
 
@@ -12,19 +46,22 @@ Puoi selezionare un’entità `camera.*` nelle opzioni dell’integrazione o nel
 
 ## Pianificazione e attività nella 0.2.0-beta.1
 
-Aggiorna entrambi i componenti Print Manager per usare tutte le funzioni. La demo simula i dati e tiene disattivato il video.
+La scheda propone **Subito**, **Accendi alle** e **Stampa dalle**. Il riepilogo mostra la fine stimata.
 
-- **Fine prevista** calcola a ritroso la preparazione usando durata della stampa, asciugatura e cinque minuti per la connessione. L’anteprima mostra orari indicativi.
 - **Tieni in coda** salva fino a 25 piani per stampante, ordinati per inizio della preparazione. Solo una prenotazione alla volta può partire. In **Attività**, dopo aver liberato il piatto, rivedi il piano, aggiorna gli orari scaduti e conferma. Lo storico conserva gli ultimi 100 esiti, compresi annullamenti e interruzioni. Anche il riuso delle impostazioni richiede una nuova conferma.
 - Nelle opzioni dell’integrazione imposta i minuti di preasciugatura per materiale. Con zero il profilo resta disattivato. Per ogni stampa puoi applicare il profilo. Il gestore seleziona il preset ACE più breve alla temperatura indicata che copre preasciugatura, stampa e 60 minuti di margine. L’umidità è informativa.
 - Imposta prezzo al kg, prezzo al kWh e potenza media in watt nell’integrazione o in **Opzioni di stampa**. Zero indica un dato mancante. Il calcolo usa i grammi dello slicer e la potenza media durante preasciugatura e stampa. Il totale richiede entrambe le voci. A fine stampa, se il misuratore in W ha fornito dati continui, lo storico stima l’energia dai campioni dell’intero ciclo gestito, compreso l’eventuale raffreddamento monitorato. Il filamento resta una stima.
 - Preparazione, attività di stampa rilevata, completamento ed errori aggiornano la notifica persistente e l’eventuale entità di notifica. Per ulteriori automazioni puoi usare l’evento `anycubic_print_manager_job`.
+
+<!-- ha-marketplace:exclude-start -->
 
 ## Installazione con Marketplace (HACS)
 
 Da **Impostazioni → Marketplace**, collega GitHub e aggiungi `mancioshell/ha-anycubic-print-manager` come repository personalizzato. Apri **Anycubic Print Manager**, abilita se necessario le versioni beta e scarica la versione con tag. Riavvia Home Assistant se richiesto. Aggiungi l’integrazione da **Impostazioni → Dispositivi e servizi** e scegli il dispositivo di Anycubic Cloud.
 
 Scegli un solo metodo di installazione. Le istruzioni per la copia manuale servono a chi installa dai sorgenti.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Prova in un ambiente separato
 
@@ -42,4 +79,8 @@ Controlla il file nello slicer, piatto libero e pulito, ugello, bobina, quantit�
 
 Le prenotazioni future sopravvivono ai riavvii. Se la preparazione è iniziata o la finestra è scaduta, controlla direttamente stampante, presa e asciugatura. Non viene ripetuto l’ordine. Puoi annullare una prenotazione solo prima della preparazione. Lo spegnimento a freddo è facoltativo e dipende dalle verifiche sul lavoro completato.
 
-Questa versione è stata verificata offline. La prova fisica sorvegliata resta da eseguire. [Dettagli tecnici in inglese](README.md).
+[Dettagli tecnici in inglese](README.md).
+
+## Supporto e contributi
+
+Usa [Discussioni](https://github.com/mancioshell/ha-anycubic-print-manager/discussions) per chiedere aiuto e i [moduli](https://github.com/mancioshell/ha-anycubic-print-manager/issues/new/choose) per segnalare problemi o proporre funzionalità. Prima di condividere esempi leggi [CONTRIBUTING.md](CONTRIBUTING.md) e [SECURITY.md](SECURITY.md). Tieni privati G-code, token, identificativi e diagnostica completa.

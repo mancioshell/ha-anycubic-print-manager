@@ -1,0 +1,29 @@
+name: Suggest a feature
+description: Propose an improvement to the Print Manager integration.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check the [roadmap](https://github.com/mancioshell/ha-anycubic-print-manager/blob/main/ROADMAP.md) and existing requests.
+        Leave out private data, G-code and live camera images.
+  - type: textarea
+    id: use_case
+    attributes:
+      label: What would you like to accomplish?
+      description: Describe your workflow and the step that is difficult today.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How would you know it works?
+      description: Include the expected behavior if hardware is busy, disconnected or restarted.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Alternatives or relevant configuration
+      description: Mention any workaround you use and the equipment you have, if relevant.
